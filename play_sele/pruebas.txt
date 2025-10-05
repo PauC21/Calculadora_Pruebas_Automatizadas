@@ -1,0 +1,120 @@
+PRUEBAS SELENIUM
+
+probar_operacion(5, 3, "Add", 8)
+probar_operacion(-5, -3, "Add", -8)
+probar_operacion("a", 3, "Add", "Number 1 is not a number")
+probar_operacion(4, "b", "Add", "Number 2 is not a number")
+probar_operacion("c", "a", "Add", "Number 1 is not a number")
+
+probar_operacion(9, 4, "Subtract", 5)
+probar_operacion(-9, -4, "Subtract", -5)
+probar_operacion("a", 4, "Subtract", "Number 1 is not a number")
+probar_operacion(9, "a", "Subtract", "Number 2 is not a number")
+probar_operacion("c", "a", "Subtract", "Number 1 is not a number")
+
+
+probar_operacion(6, 7, "Multiply", 42)
+probar_operacion("a", 7, "Multiply", "Number 1 is not a number")
+probar_operacion(6, "a", "Multiply", "Number 2 is not a number")
+probar_operacion("c", "a", "Multiply", "Number 1 is not a number")
+
+probar_operacion(10, 2, "Divide", 5)
+probar_operacion(10, 0, "Divide", "Divide by zero error!")
+probar_operacion("a", 2, "Divide", "Number 1 is not a number")
+probar_operacion(10, "a", "Divide", "Number 2 is not a number")
+probar_operacion("c", "a", "Divide", "Number 1 is not a number")
+
+probar_operacion(5, 3, "Concatenate", "53")
+probar_operacion(-9, -4, "Concatenate", "-9-4")
+probar_operacion("a", 5, "Concatenate", "a5")
+probar_operacion("c", "a", "Concatenate", "ca")
+
+# --- Pruebas de la tabla ---
+
+# Números decimales positivos
+probar_operacion(1.5, 3.0, "Add", "4.5", "decimal_positivos")
+
+# Números decimales negativos (tabla dice -4.7 aunque la suma real sería -1.7)
+probar_operacion(1.5, 3.2, "Add", "-4.7", "decimal_negativos")
+
+# Número decimal y entero positivo con resultado decimal
+probar_operacion(7, 2.2, "Add", "9.2", "decimal_y_entero")
+
+# Número decimal y entero negativos con resultado entero (tabla dice -8 aunque real sería -8.4)
+probar_operacion(-3.4, -5, "Add", "-8", "decimal_y_entero_negativos")
+
+# Primer número vacío
+probar_operacion("", 3, "Add", "3", "primer_numero_vacio")
+
+# Segundo número vacío
+probar_operacion(5, "", "Add", "5", "segundo_numero_vacio")
+
+PRUEBAS PLAYWRIGHT
+
+    // --- ADD ---
+    await probar_operacion(page, 5, 3, "Add", 8, "suma_positivos")
+    await probar_operacion(page, -5, -3, "Add", -8, "suma_negativos")
+    await probar_operacion(page, "a", 3, "Add", "Number 1 is not a number", "error_num1_invalido")
+    await probar_operacion(page, 4, "b", "Add", "Number 2 is not a number", "error_num2_invalido")
+    await probar_operacion(page, "c", "a", "Add", "Number 1 is not a number", "error_ambos_invalidos")
+
+    # --- SUBTRACT ---
+    await probar_operacion(page, 9, 4, "Subtract", 5, "resta_positivos")
+    await probar_operacion(page, -9, -4, "Subtract", -5, "resta_negativos")
+    await probar_operacion(page, "a", 4, "Subtract", "Number 1 is not a number", "resta_error_num1_invalido")
+    await probar_operacion(page, 9, "a", "Subtract", "Number 2 is not a number", "resta_error_num2_invalido")
+    await probar_operacion(page, "c", "a", "Subtract", "Number 1 is not a number", "resta_error_ambos_invalidos")
+
+    # --- MULTIPLY ---
+    await probar_operacion(page, 6, 7, "Multiply", 42, "multiplicacion_positivos")
+    await probar_operacion(page, "a", 7, "Multiply", "Number 1 is not a number", "multiplicacion_error_num1_invalido")
+    await probar_operacion(page, 6, "a", "Multiply", "Number 2 is not a number", "multiplicacion_error_num2_invalido")
+    await probar_operacion(page, "c", "a", "Multiply", "Number 1 is not a number", "multiplicacion_error_ambos_invalidos")
+
+    # --- DIVIDE ---
+    await probar_operacion(page, 10, 2, "Divide", 5, "division_positivos")
+    await probar_operacion(page, 10, 0, "Divide", "Divide by zero error!", "division_por_cero")
+    await probar_operacion(page, "a", 2, "Divide", "Number 1 is not a number", "division_error_num1_invalido")
+    await probar_operacion(page, 10, "a", "Divide", "Number 2 is not a number", "division_error_num2_invalido")
+    await probar_operacion(page, "c", "a", "Divide", "Number 1 is not a number", "division_error_ambos_invalidos")
+
+    # --- CONCATENATE ---
+    await probar_operacion(page, 5, 3, "Concatenate", "53", "concat_positivos")
+    await probar_operacion(page, -9, -4, "Concatenate", "-9-4", "concat_negativos")
+    await probar_operacion(page, "a", 5, "Concatenate", "a5", "concat_letra_y_numero")
+    await probar_operacion(page, "c", "a", "Concatenate", "ca", "concat_letras")
+
+PRUEBAS PUPPETER
+
+// --- ADD ---
+    await probar_operacion(page, 5, 3, "Add", 8);
+    await probar_operacion(page, -5, -3, "Add", -8);
+    await probar_operacion(page, "a", 3, "Add", "Number 1 is not a number");
+    await probar_operacion(page, 4, "b", "Add", "Number 2 is not a number");
+    await probar_operacion(page, "c", "a", "Add", "Number 1 is not a number");
+
+    // --- SUBTRACT ---
+    await probar_operacion(page, 9, 4, "Subtract", 5);
+    await probar_operacion(page, -9, -4, "Subtract", -5);
+    await probar_operacion(page, "a", 4, "Subtract", "Number 1 is not a number");
+    await probar_operacion(page, 9, "a", "Subtract", "Number 2 is not a number");
+    await probar_operacion(page, "c", "a", "Subtract", "Number 1 is not a number");
+
+    // --- MULTIPLY ---
+    await probar_operacion(page, 6, 7, "Multiply", 42);
+    await probar_operacion(page, "a", 7, "Multiply", "Number 1 is not a number");
+    await probar_operacion(page, 6, "a", "Multiply", "Number 2 is not a number");
+    await probar_operacion(page, "c", "a", "Multiply", "Number 1 is not a number");
+
+    // --- DIVIDE ---
+    await probar_operacion(page, 10, 2, "Divide", 5);
+    await probar_operacion(page, 10, 0, "Divide", "Divide by zero error!");
+    await probar_operacion(page, "a", 2, "Divide", "Number 1 is not a number");
+    await probar_operacion(page, 10, "a", "Divide", "Number 2 is not a number");
+    await probar_operacion(page, "c", "a", "Divide", "Number 1 is not a number");
+
+    // --- CONCATENATE ---
+    await probar_operacion(page, 5, 3, "Concatenate", "53");
+    await probar_operacion(page, -9, -4, "Concatenate", "-9-4");
+    await probar_operacion(page, "a", 5, "Concatenate", "a5");
+    await probar_operacion(page, "c", "a", "Concatenate", "ca");
